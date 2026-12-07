@@ -1,1 +1,7 @@
-/* Styles de la version HTML/CSS de Klivio */
+button img {
+    height: 10%;
+    width: 10%;
+}
+button{
+    background-color: aqua;
+}
