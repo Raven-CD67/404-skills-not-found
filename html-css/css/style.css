@@ -1,7 +1,539 @@
-button img {
-    height: 10%;
-    width: 10%;
+
+
+/* ---------- Couleurs de la maquette ---------- */
+:root {
+    --bleu-nuit: #152237;
+    --vert: #44dd8a;
+    --turquoise: #1fbfd3;
+    --gris-clair: #f5f5f5;
+    --gris-texte: #5a6272;
+    --blanc: #ffffff;
 }
-button{
-    background-color: aqua;
+
+/* ---------- Réglages de base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    color: var(--bleu-nuit);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--vert);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-white {
+    background-color: var(--blanc);
+    color: var(--bleu-nuit);
+}
+
+.btn-green {
+    background: linear-gradient(90deg, var(--vert), var(--turquoise));
+    color: var(--bleu-nuit);
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 15px 60px;
+    background-color: var(--bleu-nuit);
+}
+
+header > a img {
+    height: 32px;
+}
+
+nav a {
+    color: var(--blanc);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--vert);
+}
+
+header form {
+    display: flex;
+    align-items: center;
+    width: 380px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--blanc);
+    border-radius: 4px;
+}
+
+header form input {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    color: var(--blanc);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+header form input::placeholder {
+    color: var(--blanc);
+}
+
+header form input:focus {
+    outline: none;
+}
+
+header form img {
+    height: 16px;
+    width: auto;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.hero {
+    padding: 110px 20px;
+    text-align: center;
+    color: var(--bleu-nuit);
+    background-image:
+        linear-gradient(90deg, rgba(68, 221, 138, 0.85), rgba(31, 191, 211, 0.85)),
+        url("../images/bg-header.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    margin: 0 0 5px;
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.hero p {
+    margin: 0 0 25px;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+
+main h2 {
+    margin: 0 0 35px;
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* ---------- Formation ---------- */
+
+
+.formations {
+    padding: 50px 60px 60px;
+}
+
+.formations h2 {
+    font-size: 26px;
+    font-weight: 700;
+    text-transform: none;
+}
+
+/* ---------- cards ---------- */
+
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.card {
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card p {
+    margin: 0 0 6px;
+    font-size: 12px;
+}
+
+.card p:last-child {
+    color: var(--gris-texte);
+}
+
+.card p:first-of-type {
+    position: absolute;
+    top: 155px;
+    right: 8px;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: var(--blanc);
+    color: var(--bleu-nuit);
+    font-size: 14px;
+}
+
+.card del {
+    font-size: 10px;
+    color: var(--gris-texte);
+}
+
+.formations > .btn {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    background-color: var(--bleu-nuit);
+    color: var(--blanc);
+}
+
+.formations-dark {
+    background-color: var(--bleu-nuit);
+    color: var(--blanc);
+}
+
+.formations-dark .card p:last-child {
+    color: #c9ced8;
+}
+
+.formations-dark > .btn {
+    background-color: var(--blanc);
+    color: var(--bleu-nuit);
+}
+
+/* ---------- Avis clients ---------- */
+
+.avis {
+    padding: 50px 60px 70px;
+}
+
+.avis h2 {
+    text-align: center;
+}
+
+.avis-liste {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.avis-carte img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.avis-carte h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.avis-carte .avis-etoiles {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 15px;
+    color: #f5c518;
+    font-size: 15px;
+}
+
+.avis-carte p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 2;
+    color: var(--gris-texte);
+}
+
+/* ---------- avantages ---------- */
+
+
+.avantages,
+.creat {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 70px 60px;
+}
+
+.avantages {
+    background-color: var(--gris-clair);
+}
+
+.creat {
+    background-color: var(--vert);
+}
+
+.avantages-texte,
+.creat-texte {
+    flex: 1;
+}
+
+.avantages > img,
+.creat > img {
+    width: 45%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.avantages ul,
+.creat ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.avantages li,
+.creat li {
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.avantages li i,
+.creat li i {
+    width: 25px;
+    margin-right: 15px;
+    color: var(--vert);
+}
+
+.creat li i {
+    color: var(--bleu-nuit);
+}
+
+/* ---------- A prpo ---------- */
+
+.propos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.propos-texte {
+    padding: 100px 60px;
+    background-color: var(--gris-clair);
+}
+
+.propos-texte p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.propos-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bleu-nuit);
+}
+
+.propos-image img {
+    width: 55%;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+    padding: 50px 60px 70px;
+    text-align: center;
+}
+
+.contact h2::after {
+    content: "";
+    display: block;
+    width: 150px;
+    height: 2px;
+    margin: 15px auto 0;
+    background-color: var(--vert);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-ligne {
+    display: flex;
+    gap: 100px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    flex: 1;
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 2px;
+    background-color: var(--bleu-nuit);
+    color: var(--blanc);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #c9ced8;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    align-self: center;
+    width: 250px;
+    background: var(--vert);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    padding: 50px 60px 25px;
+    background-color: var(--bleu-nuit);
+    color: var(--blanc);
+    /* La fine bande en dégradé tout en haut */
+    border-top: 6px solid transparent;
+    border-image: linear-gradient(90deg, var(--vert), var(--turquoise)) 1;
+}
+
+footer a {
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--vert);
+}
+
+.footer-haut {
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--vert);
+}
+
+.footer-haut > img {
+    height: 60px;
+    margin-right: auto;
+}
+
+.footer-colonne h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.footer-colonne ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-colonne li,
+.footer-colonne p {
+    margin: 0 0 6px;
+    font-size: 12px;
+}
+
+footer address {
+    font-style: normal;
+}
+
+footer address i {
+    width: 20px;
+    margin-right: 8px;
+}
+
+.footer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 40px;
+}
+
+.footer-bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+.footer-bas p {
+    margin: 0;
+}
+
+.reseaux {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.reseaux a {
+    font-size: 22px;
+}
+
+.card .card-etoiles {
+    display: flex;
+    gap: 3px;
+    margin: 0 0 8px;
+    color: #f5c518;
+    font-size: 13px;
+}
+
+.card .etoile-vide {
+    opacity: 0.3;
 }

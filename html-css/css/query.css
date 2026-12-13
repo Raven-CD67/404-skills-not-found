@@ -1,0 +1,248 @@
+@media screen and (max-width: 1024px) {
+    header {
+        gap: 25px;
+        padding: 15px 30px;
+    }
+
+    header form {
+        width: 260px;
+    }
+
+    .formations,
+    .avis,
+    .contact {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .avantages,
+    .creat {
+        gap: 40px;
+        padding: 50px 30px;
+    }
+
+    .propos-texte {
+        padding: 60px 30px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .contact-ligne {
+        gap: 30px;
+    }
+
+    footer {
+        padding: 40px 30px 25px;
+    }
+
+    .footer-haut {
+        gap: 40px;
+    }
+
+    .footer-buttons {
+        margin-left: 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px 25px;
+        padding: 15px 20px;
+    }
+
+    header form {
+        order: 4;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    main h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .formations h2 {
+        font-size: 22px;
+    }
+
+    .formations,
+    .avis,
+    .contact {
+        padding: 40px 20px 50px;
+    }
+
+    .avis-liste {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .avantages,
+    .creat {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    .avantages > img,
+    .creat > img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .creat > img {
+        order: 2;
+    }
+
+    .propos {
+        grid-template-columns: 1fr;
+    }
+
+    .propos-texte {
+        padding: 40px 20px;
+    }
+
+    .propos-image {
+        padding: 40px 0;
+    }
+
+    .propos-image img {
+        width: 40%;
+    }
+
+    .footer-haut {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .footer-haut > img {
+        width: 100%;
+        margin-right: 0;
+        object-fit: contain;
+        object-position: left;
+    }
+
+    .footer-buttons {
+        flex-direction: row;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    main h2 {
+        font-size: 20px;
+    }
+
+    .formations h2 {
+        font-size: 19px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .formations,
+    .avis,
+    .contact {
+        padding: 35px 15px 45px;
+    }
+
+    .avantages,
+    .creat {
+        padding: 35px 15px;
+    }
+
+    .avantages > img,
+    .creat > img {
+        height: 200px;
+    }
+
+    .avantages li,
+    .creat li {
+        font-size: 14px;
+    }
+
+    .propos-texte {
+        padding: 35px 15px;
+    }
+
+    .contact-ligne {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-form {
+        gap: 20px;
+    }
+
+    .contact-form .btn {
+        width: 100%;
+    }
+
+    footer {
+        padding: 35px 15px 20px;
+    }
+
+    .footer-haut {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-haut > img {
+        object-position: center;
+    }
+
+    .footer-buttons {
+        justify-content: center;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .reseaux {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
