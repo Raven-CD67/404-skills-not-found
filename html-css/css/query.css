@@ -342,6 +342,10 @@
         margin-bottom: 0;
     }
 
+    .titre-suite {
+        display: none;
+    }
+
     .creat > img {
         order: 2;
     }
