@@ -13,25 +13,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/query.css">
 </head>
 
 <body>
+    <!-- ---------- Header ---------- -->
     <header>
+
+        <input class="menu_hamburger" type="checkbox" id="menu">
+        <label for="menu" class="burger"><span class="burger-barres"></span><span class="visually-hidden">Ouvrir le menu</span></label>
+
+        <!-- ---------- Logo ---------- -->
         <a href="#">
             <img src="./images/logo.png" alt="Klivio - Accueil">
         </a>
+        <!-- ---------- Menu ---------- -->
         <nav>
             <a href="#">
                 Les formations
             </a>
         </nav>
+        <!-- ---------- Barre de recherche ---------- -->
         <form>
-            <input type="search" placeholder="Rechercher">
-            <img src="./images/icone.png">
-        
+            <input type="search" placeholder="Rechercher" aria-label="Rechercher une formation">
+            <img src="./images/icone.png" alt="Rechercher">
+
         </form>
+        <!-- ---------- Boutons connexion / inscription ---------- -->
         <div class="header-buttons">
 
             <a href="#" class="btn btn-white">Connexion</a>
@@ -40,47 +50,62 @@
         </div>
     </header>
     <main>
+        <!-- ---------- Hero ---------- -->
         <section class="hero">
             <h1>Klivio, l'allié de votre progression</h1>
             <p>Les meilleures formations sur le développement personnel</p>
             <a href="#" class="btn btn-white">En savoir plus</a>
         </section>
+        <!-- ---------- Formations populaires ---------- -->
         <section class="formations">
             <h2>Les formations populaires</h2>
+            <!-- ---------- Cartes ---------- -->
             <div class="cards">
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Parler en public</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Sonia Lefèvre | Coach prise de parole</p>
-                    <p class="card-etoiles" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
                     <p>Gagnez en aisance et captez votre auditoire</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Gérer le stress</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Lucie Garnier | Formatrice</p>
-                    <p class="card-etoiles" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
                     <p>Apprenez à rester serein face aux défis</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Travailler en équipe</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>David Moreau | Expert</p>
-                    <p class="card-etoiles" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
                     <p>Collaborez efficacement, même à distance</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Gérer son temps</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Claire Dumas | Coach organisation</p>
-                    <p class="card-etoiles" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
                     <p>Optimisez vos journées et gagnez en efficacité</p>
                 </article>
 
@@ -89,42 +114,56 @@
 
         </section>
 
+        <!-- ---------- Formations récentes ---------- -->
         <section class="formations formations-dark">
             <h2>Les formations récentes</h2>
+            <!-- ---------- Cartes ---------- -->
             <div class="cards">
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Mieux communiquer</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Julien Martel | Coach en comm.</p>
-                    <p class="card-etoiles" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
                     <p>Améliorez vos échanges et votre impact relationnel</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Maîtriser ses émotions</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Amel Benali | Psy. du travail</p>
-                    <p class="card-etoiles" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 5 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></p>
                     <p>Développez calme et intelligence émotionnelle</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Résoudre les problèmes</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Thomas Rivière | Expert</p>
-                    <p class="card-etoiles" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
                     <p>Analysez, décidez et trouvez des solutions durables</p>
                 </article>
 
                 <article class="card">
-                    <img src="./images/img-course.png" alt="...">
+                    <img src="./images/img-course.png" alt="">
                     <h3>Leadership positif</h3>
                     <p><strong>15,99 €</strong> <del>60 €</del></p>
                     <p>Marc Nguyen | Consultant</p>
-                    <p class="card-etoiles" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
+                    <p class="card-etoiles" role="img" aria-label="Note : 4 étoiles sur 5"><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star etoile-vide" aria-hidden="true"></i></p>
                     <p>Inspirez, motivez et fédérez votre équipe</p>
                 </article>
 
@@ -133,71 +172,102 @@
 
         </section>
 
+        <!-- ---------- Avis clients ---------- -->
         <section class="avis">
             <h2>Avis clients</h2>
             <div class="avis-liste">
                 <article class="avis-carte">
-                    <img src="./images/juliette.png" alt="Photo de Juliette">
+                    <img src="./images/juliette.webp" alt="Photo de Juliette">
                     <h3>Juliette</h3>
-                    <p class="avis-etoiles" aria-label="Note : 5 étoiles sur 5">
-                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <p class="avis-etoiles" role="img" aria-label="Note : 5 étoiles sur 5">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i>
                     </p>
-                    <p>J’ai trouvé le parcours très bien structuré : vidéos courtes, quizzes pertinents et projets pratiques qui m’ont permis d’appliquer immédiatement les notions. L’interface est claire et la progression est motivante — parfait pour se former en autonomie.</p>
+                    <p>J’ai trouvé le parcours très bien structuré : vidéos courtes, quizzes pertinents et projets
+                        pratiques qui m’ont permis d’appliquer immédiatement les notions. L’interface est claire et la
+                        progression est motivante — parfait pour se former en autonomie.</p>
                 </article>
                 <article class="avis-carte">
-                    <img src="./images/camille.png" alt="Photo de Camille">
+                    <img src="./images/camille.webp" alt="Photo de Camille">
                     <h3>Camille</h3>
-                    <p class="avis-etoiles" aria-label="Note : 5 étoiles sur 5">
-                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <p class="avis-etoiles" role="img" aria-label="Note : 5 étoiles sur 5">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star"
+                            aria-hidden="true"></i>
                     </p>
-                    <p>Bon équilibre entre théorie et pratique. Les chapitres sont détaillés, et le support et les corrections automatiques ont vraiment aidé. Idéal pour démarrer et progresser rapidement.</p>
+                    <p>Bon équilibre entre théorie et pratique. Les chapitres sont détaillés, et le support et les
+                        corrections automatiques ont vraiment aidé. Idéal pour démarrer et progresser rapidement.</p>
                 </article>
             </div>
         </section>
 
+        <!-- ---------- Avantages ---------- -->
         <section class="avantages">
+            <!-- ---------- Texte ---------- -->
             <div class="avantages-texte">
                 <h2>Les avantages Klivio</h2>
                 <ul>
-                    <li>Suivi de sa progression</li>
-                    <li>Exercices et QCM pour la mise en pratique</li>
-                    <li>Possibilité de télécharger/imprimer les formations</li>
-                    <li>Contenu qualitatif et vérifié</li>
-                    <li>Suivi en autonomie, 24h/24, 7j/7</li>
-                    <li>Espaces d’échanges dédiés pour poser ses questions sur les formations</li>
-                    </ul>
+                    <li><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i><span>Suivi de sa progression</span></li>
+                    <li><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>Exercices et QCM pour la mise en pratique</span></li>
+                    <li><i class="fa-solid fa-download" aria-hidden="true"></i><span>Possibilité de télécharger/imprimer les formations</span></li>
+                    <li><i class="fa-regular fa-star" aria-hidden="true"></i><span>Contenu qualitatif et vérifié</span></li>
+                    <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Suivi en autonomie, 24h/24, 7j/7</span></li>
+                    <li><i class="fa-regular fa-comment-dots" aria-hidden="true"></i><span>Espaces d’échanges dédiés pour poser ses questions sur les formations</span></li>
+                </ul>
             </div>
-            <img src="./images/avantages.png" alt="Une femme souriante qui suit une formation sur son ordinateur portable">
+            <!-- ---------- Image ---------- -->
+            <img src="./images/avantages.webp"
+                alt="Une femme souriante qui suit une formation sur son ordinateur portable">
         </section>
 
+        <!-- ---------- Créez vos formations ---------- -->
         <section class="creat">
-            <img src="./images/become-author.png" alt="Une personne qui prend des notes devant un ordinateur pendant un appel vidéo">
+            <!-- ---------- Image ---------- -->
+            <img src="./images/become-author.webp"
+                alt="Une personne qui prend des notes devant un ordinateur pendant un appel vidéo">
 
+            <!-- ---------- Texte ---------- -->
             <div class="creat-texte">
-                <h2>Créez vos formations avec Klivio</h2>
+                <h2>Créez vos formations</h2>
                 <ul>
-                    <li>Commission unique, au pourcentage sur les ventes</li>
-                    <li>Mise en avant sur la plateforme</li>
-                    <li>Contrôle total sur le cours : contenu, prix</li>
-                    <li>Fonctionnalités avancées : espace commentaires, possibilité de créer des QCM, exercices, vidéos, téléchargement en PDF, suivi des statistiques des ventes, gestion de codes promos, gestion de la facturation, etc</li>
-                    <li>Le professeur reste 100% propriétaire de sa formation et conserve tous ses droits d’auteur</li>
+                    <li><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i><span>Commission unique, au pourcentage sur les ventes</span></li>
+                    <li><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Mise en avant sur la plateforme</span></li>
+                    <li><i class="fa-solid fa-pencil" aria-hidden="true"></i><span>Contrôle total sur le cours : contenu, prix</span></li>
+                    <li><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Fonctionnalités avancées : espace commentaires, possibilité de créer des QCM, exercices, vidéos,
+                        téléchargement en PDF, suivi des statistiques des ventes, gestion de codes promos, gestion de la
+                        facturation, etc</span></li>
+                    <li><i class="fa-regular fa-id-badge" aria-hidden="true"></i><span>Le professeur reste 100% propriétaire de sa formation et conserve tous ses droits d’auteur</span></li>
                 </ul>
             </div>
         </section>
 
+        <!-- ---------- À propos ---------- -->
         <section class="propos">
+            <!-- ---------- Texte ---------- -->
             <div class="propos-texte">
                 <h2>À propos de Klivio</h2>
-                <p>Chez Klivio, nous défendons des valeurs fondamentales qui définissent notre approche éducative. Nous nous engageons à assurer une rémunération équitable pour les créateurs de contenu, reconnaissant la qualité de leur travail.</p>
-                <p>Favorisant l'autonomie d'apprentissage, notre plateforme offre la flexibilité nécessaire pour explorer divers sujets. La transparence est au cœur de notre démarche, garantissant une clarté totale sur les formations que les instructeurs proposent. Ensemble, ces valeurs forment le socle d'une éducation enrichissante et équitable, guidant notre mission d'offrir des opportunités d'apprentissage de qualité.</p>
+                <p>Chez Klivio, nous défendons des valeurs fondamentales qui définissent notre approche éducative. Nous
+                    nous engageons à assurer une rémunération équitable pour les créateurs de contenu, reconnaissant la
+                    qualité de leur travail.</p>
+                <p>Favorisant l'autonomie d'apprentissage, notre plateforme offre la flexibilité nécessaire pour
+                    explorer divers sujets. La transparence est au cœur de notre démarche, garantissant une clarté
+                    totale sur les formations que les instructeurs proposent. Ensemble, ces valeurs forment le socle
+                    d'une éducation enrichissante et équitable, guidant notre mission d'offrir des opportunités
+                    d'apprentissage de qualité.</p>
             </div>
+            <!-- ---------- Logo ---------- -->
             <div class="propos-image">
                 <img src="./images/logo.png" alt="">
             </div>
         </section>
 
+        <!-- ---------- Contact ---------- -->
         <section class="contact">
             <h2>Nous contacter</h2>
+            <!-- ---------- Formulaire ---------- -->
             <form class="contact-form">
                 <div class="contact-ligne">
                     <label for="nom" class="visually-hidden">Nom</label>
@@ -216,10 +286,14 @@
 
     </main>
 
+    <!-- ---------- Footer ---------- -->
     <footer>
+        <!-- ---------- Haut du footer ---------- -->
         <div class="footer-haut">
+            <!-- ---------- Logo ---------- -->
             <img src="./images/logo.png" alt="Klivio">
 
+            <!-- ---------- Mentions légales ---------- -->
             <div class="footer-colonne">
                 <h2>Mentions légales</h2>
                 <ul>
@@ -230,23 +304,29 @@
                 </ul>
             </div>
 
+            <!-- ---------- Coordonnées ---------- -->
             <div class="footer-colonne">
                 <h2>Coordonnées</h2>
                 <address>
                     <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 1 place république, 75003 Paris</p>
-                    <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:0102030405">01.02.03.04.05</a></p>
-                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:contact@klivio.fr">contact@klivio.fr</a></p>
+                    <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:0102030405">01.02.03.04.05</a>
+                    </p>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a
+                            href="mailto:contact@klivio.fr">contact@klivio.fr</a></p>
                 </address>
             </div>
 
+            <!-- ---------- Boutons connexion / inscription ---------- -->
             <div class="footer-buttons">
                 <a href="#" class="btn btn-white">Connexion</a>
                 <a href="#" class="btn btn-green">Inscription</a>
             </div>
         </div>
 
+        <!-- ---------- Bas du footer ---------- -->
         <div class="footer-bas">
             <p>© Klivio - 2025</p>
+            <!-- ---------- Réseaux sociaux ---------- -->
             <div class="reseaux">
                 <p>Suivez-nous</p>
                 <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>

@@ -1,4 +1,6 @@
+/* ---------- Tablette paysage / petit portable (max 1024px) ---------- */
 @media screen and (max-width: 1024px) {
+    /* ---------- Header ---------- */
     header {
         gap: 25px;
         padding: 15px 30px;
@@ -8,6 +10,7 @@
         width: 260px;
     }
 
+    /* ---------- Marges des sections ---------- */
     .formations,
     .avis,
     .contact {
@@ -15,25 +18,30 @@
         padding-right: 30px;
     }
 
+    /* ---------- Avantages / Créez vos formations ---------- */
     .avantages,
     .creat {
         gap: 40px;
         padding: 50px 30px;
     }
 
+    /* ---------- À propos ---------- */
     .propos-texte {
         padding: 60px 30px;
     }
 
+    /* ---------- Cartes ---------- */
     .cards {
         grid-template-columns: repeat(2, 1fr);
         gap: 30px;
     }
 
+    /* ---------- Contact ---------- */
     .contact-ligne {
         gap: 30px;
     }
 
+    /* ---------- Footer ---------- */
     footer {
         padding: 40px 30px 25px;
     }
@@ -47,7 +55,9 @@
     }
 }
 
+/* ---------- Tablette portrait (max 768px) ---------- */
 @media screen and (max-width: 768px) {
+    /* ---------- Header ---------- */
     header {
         flex-wrap: wrap;
         gap: 15px 25px;
@@ -60,6 +70,7 @@
         margin-left: 0;
     }
 
+    /* ---------- Hero ---------- */
     .hero {
         padding: 70px 20px;
     }
@@ -72,6 +83,7 @@
         font-size: 13px;
     }
 
+    /* ---------- Titres ---------- */
     main h2 {
         font-size: 24px;
         margin-bottom: 25px;
@@ -81,17 +93,20 @@
         font-size: 22px;
     }
 
+    /* ---------- Marges des sections ---------- */
     .formations,
     .avis,
     .contact {
         padding: 40px 20px 50px;
     }
 
+    /* ---------- Avis clients ---------- */
     .avis-liste {
         grid-template-columns: 1fr;
         gap: 30px;
     }
 
+    /* ---------- Avantages / Créez vos formations ---------- */
     .avantages,
     .creat {
         flex-direction: column;
@@ -99,16 +114,17 @@
         padding: 40px 20px;
     }
 
-    .avantages > img,
-    .creat > img {
+    .avantages>img,
+    .creat>img {
         width: 100%;
         height: 260px;
     }
 
-    .creat > img {
+    .creat>img {
         order: 2;
     }
 
+    /* ---------- À propos ---------- */
     .propos {
         grid-template-columns: 1fr;
     }
@@ -125,12 +141,13 @@
         width: 40%;
     }
 
+    /* ---------- Footer ---------- */
     .footer-haut {
         flex-wrap: wrap;
         gap: 30px;
     }
 
-    .footer-haut > img {
+    .footer-haut>img {
         width: 100%;
         margin-right: 0;
         object-fit: contain;
@@ -142,56 +159,171 @@
     }
 }
 
+/* ---------- Téléphone (max 480px) ---------- */
 @media screen and (max-width: 480px) {
+
+    /* ---------- Header : logo à gauche, burger à droite ---------- */
     header {
-        justify-content: center;
-        text-align: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 20px 25px;
     }
 
+    header > a {
+        order: 1;
+    }
+
+    .burger {
+        order: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+    }
+
+    /* Les 3 barres du burger : le span + ::before + ::after */
+    .burger-barres,
+    .burger-barres::before,
+    .burger-barres::after {
+        display: block;
+        width: 24px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: var(--blanc);
+        transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .burger-barres {
+        position: relative;
+    }
+
+    .burger-barres::before,
+    .burger-barres::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .burger-barres::before {
+        top: -8px;
+    }
+
+    .burger-barres::after {
+        top: 8px;
+    }   
+
+    header nav,
+    header form,
     .header-buttons {
-        width: 100%;
-        justify-content: center;
-        margin-left: 0;
+        display: none;
     }
 
+
+    /* ---------- Hero ---------- */
     .hero {
-        padding: 50px 15px;
+        padding: 60px 25px 45px;
     }
 
     .hero h1 {
-        font-size: 22px;
+        margin-bottom: 25px;
+        font-size: 28px;
+        line-height: 1.25;
     }
 
     .hero p {
-        font-size: 12px;
+        font-size: 16px;
+        line-height: 1.3;
     }
 
+    /* ---------- Titres : centrés comme sur la maquette ---------- */
     main h2 {
-        font-size: 20px;
+        font-size: 24px;
+        text-align: center;
     }
 
     .formations h2 {
-        font-size: 19px;
+        font-size: 24px;
     }
 
+    /* ---------- Cartes ---------- */
     .cards {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 40px;
+        padding: 0 25px;
     }
 
+    .card h3 {
+        font-size: 20px;
+    }
+
+    .card h3,
+    .card p:not(:first-of-type) {
+        padding: 0 10px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+
+    .card p:first-of-type {
+        background-color: var(--bleu-nuit);
+        color: var(--blanc);
+        font-size: 16px;
+    }
+
+    .card p:first-of-type del {
+        color: #c9ced8;
+    }
+
+    .formations-dark .card p:first-of-type {
+        background-color: var(--blanc);
+        color: var(--bleu-nuit);
+    }
+
+    .formations-dark .card p:first-of-type del {
+        color: var(--gris-texte);
+    }
+
+    /* ---------- Marges des sections ---------- */
     .formations,
     .avis,
     .contact {
         padding: 35px 15px 45px;
     }
 
+    /* ---------- Avis clients : photo, nom et étoiles centrés ---------- */
+    .avis-carte {
+        text-align: center;
+    }
+
+    .avis-carte img {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 10px;
+    }
+
+    .avis-carte h3 {
+        font-size: 20px;
+    }
+
+    .avis-carte .avis-etoiles {
+        justify-content: center;
+    }
+
+    .avis-carte p {
+        text-align: left;
+    }
+
+    /* ---------- Avantages / Créez vos formations ---------- */
     .avantages,
     .creat {
         padding: 35px 15px;
     }
 
-    .avantages > img,
-    .creat > img {
+    .avantages>img,
+    .creat>img {
         height: 200px;
     }
 
@@ -200,8 +332,32 @@
         font-size: 14px;
     }
 
+    /* Créez vos formations : titre, puis image, puis liste */
+    .creat-texte {
+        display: contents;
+    }
+
+    .creat h2 {
+        order: 1;
+        margin-bottom: 0;
+    }
+
+    .creat > img {
+        order: 2;
+    }
+
+    .creat ul {
+        order: 3;
+    }
+
+    /* ---------- À propos ---------- */
     .propos-texte {
         padding: 35px 15px;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact h2::after {
+        display: none;
     }
 
     .contact-ligne {
@@ -217,6 +373,7 @@
         width: 100%;
     }
 
+    /* ---------- Footer : logo, mentions légales et coordonnées ---------- */
     footer {
         padding: 35px 15px 20px;
     }
@@ -224,25 +381,22 @@
     .footer-haut {
         flex-direction: column;
         align-items: center;
+        padding-bottom: 10px;
+        border-bottom: none;
         text-align: center;
     }
 
-    .footer-haut > img {
+    .footer-haut>img {
+        height: 70px;
         object-position: center;
     }
 
-    .footer-buttons {
-        justify-content: center;
+    .footer-colonne address p {
+        text-align: left;
     }
 
+    .footer-buttons,
     .footer-bas {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-
-    .reseaux {
-        flex-wrap: wrap;
-        justify-content: center;
+        display: none;
     }
 }

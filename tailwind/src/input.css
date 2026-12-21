@@ -1,0 +1,89 @@
+/* Charge Tailwind (obligatoire) */
+@import "tailwindcss";
+
+/* Couleurs, polices et animations du site */
+@theme {
+  --color-nuit: #060b1f;
+  --color-panneau: #0c1633;
+  --color-rouge: #e3262f;
+  --color-rouge-clair: #ff4d55;
+  --color-bleu: #13286b;
+  --color-urgent: #c4171f;
+  --color-papier: #f1e9d6;
+  --color-encre: #1a1a1a;
+
+  --font-pixel: "Press Start 2P", monospace;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-journal: "Old Standard TT", Georgia, serif;
+
+  /* Spidey de l'accueil */
+  --animate-cligne: cligne 3s steps(77) infinite;
+  @keyframes cligne {
+    to { background-position: -18480px 0; }
+  }
+  --animate-balance: balance 4s ease-in-out infinite;
+  @keyframes balance {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  /* Spidey du contact */
+  --animate-attente: attente 6s steps(76) infinite;
+  @keyframes attente {
+    to { background-position: -11248px 0; }
+  }
+}
+
+/* Quadrillage de l'accueil */
+@utility fond-grille {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Lueurs rouge et bleue du fond */
+@utility fond-lueurs {
+  background:
+    radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--color-rouge) 25%, transparent), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--color-bleu) 60%, transparent), transparent 60%);
+}
+
+/* Lueur autour du logo */
+.logo-site { filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.25)); }
+
+
+/* ========================== BONUS ========================== */
+
+/* Mode symbiote : la classe symbiote:... marche quand il est activé */
+@custom-variant symbiote (&:where([data-mode="symbiote"], [data-mode="symbiote"] *));
+
+/* Mode symbiote : nouvelles couleurs */
+[data-mode="symbiote"] {
+  --color-nuit: #050506;
+  --color-panneau: #131317;
+  --color-rouge: #ececf1;
+  --color-rouge-clair: #d4d4d8;
+  --color-bleu: #2c2c35;
+  --color-urgent: #ececf1;
+}
+[data-mode="symbiote"] .bg-rouge,
+[data-mode="symbiote"] .bg-urgent { color: var(--color-nuit); }
+[data-mode="symbiote"] .bg-rouge:hover { color: var(--color-nuit); background-color: #a1a1aa; }
+[data-mode="symbiote"] img:not(#bugle img, #classement img, #avis img, #bouton-symbiote img, .logo-site) { filter: grayscale(1) contrast(1.1); }
+
+/* Mode symbiote : changement de couleurs en douceur */
+@layer base {
+  body, header, section, footer, a, button, input, textarea {
+    transition: background-color .4s, color .4s, border-color .4s;
+  }
+}
+
+/* Animations du changement de mode */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 9999; }
+.en-transition * { transition: none !important; }

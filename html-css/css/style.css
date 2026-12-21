@@ -79,7 +79,20 @@ header {
     background-color: var(--bleu-nuit);
 }
 
+/* Menu burger : caché sur ordinateur, visible seulement sur téléphone (voir query.css) */
+.menu_hamburger {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.burger {
+    display: none;
+}
+
 header > a img {
+    width: 89px;
     height: 32px;
 }
 
@@ -123,7 +136,7 @@ header form input:focus {
 
 header form img {
     height: 16px;
-    width: auto;
+    width: 15px;
 }
 
 .header-buttons {
@@ -138,7 +151,7 @@ header form img {
     color: var(--bleu-nuit);
     background-image:
         linear-gradient(90deg, rgba(68, 221, 138, 0.85), rgba(31, 191, 211, 0.85)),
-        url("../images/bg-header.png");
+        url("../images/bg-header.webp");
     background-size: cover;
     background-position: center;
 }
@@ -337,12 +350,17 @@ main h2 {
 
 .avantages li,
 .creat li {
+    display: flex;
+    align-items: flex-start;
     margin-bottom: 14px;
     font-size: 15px;
 }
 
 .avantages li i,
 .creat li i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 18px;
     width: 25px;
     margin-right: 15px;
     color: var(--vert);
@@ -378,6 +396,8 @@ main h2 {
 
 .propos-image img {
     width: 55%;
+    height: auto;
+    aspect-ratio: 430 / 155;
 }
 
 /* ---------- Contact ---------- */
@@ -466,6 +486,7 @@ footer a:hover {
 }
 
 .footer-haut > img {
+    width: 166px;
     height: 60px;
     margin-right: auto;
 }

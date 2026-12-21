@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missions du quartier</title>
+  <!-- Polices -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/old-standard-tt/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/old-standard-tt/400-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/old-standard-tt/700.css">
+  <!-- Icône de l'onglet -->
+  <link rel="icon" id="favicon" type="image/png" href="./image/favicon.png">
+  <!-- BONUS : remet le mode symbiote s'il était activé -->
+  <script>try{if(localStorage.getItem('mode')==='symbiote')document.documentElement.dataset.mode='symbiote'}catch(e){}</script>
+  <!-- CSS Tailwind -->
+  <link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="overflow-x-clip bg-nuit font-sans text-slate-300 antialiased">
+
+  <!-- Fond du site -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-20">
+    <div class="fond-lueurs absolute inset-0 symbiote:opacity-40"></div>
+    <div class="absolute top-1/2 left-1/2 h-[140vmax] w-[140vmax] -translate-1/2 bg-[url(../image/fond-toile.svg)] bg-contain bg-center bg-no-repeat opacity-[0.07]"></div>
+  </div>
+
+  <header class="border-b border-rouge/40 bg-nuit">
+    <nav class="flex w-full flex-wrap items-center gap-x-6 gap-y-4 px-4 py-3 md:px-8">
+      <a href="#" class="flex items-center gap-3">
+        <img src="./image/logo.png" alt="" class="logo-site h-16 w-auto">
+        <span class="flex flex-col gap-2 pb-1 font-pixel leading-none"><span class="text-[15px] text-white">MISSIONS</span><span class="text-[9px] text-rouge-clair">DU QUARTIER</span></span>
+      </a>
+      <!-- Bouton menu (téléphone) -->
+      <button id="bouton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" class="ml-auto flex h-11 w-11 items-center justify-center border border-white/20 text-white transition hover:border-rouge-clair xl:hidden">
+        <svg width="22" height="22" class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path id="icone-menu" d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div id="menu" class="hidden w-full flex-col gap-5 pb-3 xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:gap-6 xl:pb-0">
+        <a href="#missions" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Missions</a>
+        <a href="#signaler" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Signaler</a>
+        <a href="#classement" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Classement</a>
+        <a href="#avis" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Avis</a>
+        <a href="#bugle" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Journal</a>
+        <a href="#contact" class="text-[13px] font-bold uppercase tracking-widest transition hover:text-rouge-clair">Contact</a>
+        <div class="flex flex-wrap items-center gap-3 xl:ml-auto">
+          <!-- BONUS : bouton mode symbiote -->
+        <button id="bouton-symbiote" type="button" aria-pressed="false" title="Mode symbiote" class="flex h-14 w-14 shrink-0 items-center justify-center transition duration-200 hover:scale-110 hover:drop-shadow-[0_0_10px_rgb(70_110_255/0.9)] aria-pressed:drop-shadow-[0_0_12px_rgb(255_255_255/0.7)]">
+          <img src="./image/bouton-spiderman.png" alt="" class="h-14 w-auto symbiote:hidden">
+          <img src="./image/bouton-symbiote.png" alt="" class="hidden h-14 w-auto symbiote:block">
+          <span id="texte-symbiote" class="sr-only">Mode symbiote</span>
+        </button>
+          <a href="#" class="rounded-full bg-rouge px-4 py-2 text-[11px] font-bold uppercase tracking-widest whitespace-nowrap text-white shadow-[0_0_18px_color-mix(in_srgb,var(--color-rouge)_55%,transparent)] transition hover:scale-105">Connexion</a>
+          <a href="#" class="rounded-full bg-rouge px-4 py-2 text-[11px] font-bold uppercase tracking-widest whitespace-nowrap text-white shadow-[0_0_18px_color-mix(in_srgb,var(--color-rouge)_55%,transparent)] transition hover:scale-105">Inscription</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="relative overflow-hidden border-b border-white/10">
+      <div class="pointer-events-none absolute inset-0 fond-grille"></div>
+      <div class="pointer-events-none absolute -top-40 -left-24 h-[560px] w-[900px] rounded-full bg-rouge/30 blur-[140px]"></div>
+      <div class="relative mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-10 px-6">
+        <div class="max-w-xl flex-1 basis-[480px] py-20">
+          <p class="font-pixel text-[10px] leading-relaxed text-rouge-clair">// SIGNAL REÇU : 3 MISSIONS URGENTES</p>
+          <h1 class="mt-6 font-pixel text-2xl leading-relaxed text-white md:text-4xl md:leading-relaxed">Le quartier a besoin de toi.</h1>
+          <p class="mt-7 text-lg leading-relaxed">Prends une mission, balance-toi sur place et gagne des points de toile. Ganke te guide à distance, depuis sa chaise.</p>
+          <div class="mt-9 flex flex-wrap gap-3.5">
+            <a href="#missions" class="inline-flex items-center justify-center rounded-full bg-rouge px-7 py-3.5 text-[13px] font-bold uppercase tracking-widest text-white shadow-[0_0_24px_color-mix(in_srgb,var(--color-rouge)_45%,transparent)] transition hover:scale-105 hover:bg-rouge-clair">Voir les missions</a>
+            <a href="#signaler" class="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3.5 text-[13px] font-bold uppercase tracking-widest text-white transition hover:border-white hover:bg-white/10">Signaler un problème</a>
+          </div>
+        </div>
+
+        <!-- Spidey qui pend -->
+        <div class="mr-10 hidden origin-top flex-col items-center animate-balance lg:flex">
+          <div class="h-24 w-[6px] border-x-2 border-dashed border-slate-400 bg-white"></div>
+          <div class="h-[372px] w-[240px] bg-[url(../image/download.png)] symbiote:bg-[url(../image/download-symbiote.png)] bg-no-repeat bg-[length:18480px_372px] [image-rendering:pixelated] animate-cligne" role="img" aria-label="Personnage en pixel art suspendu à son fil"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MISSIONS ===================== -->
+    <section id="missions" class="relative mx-auto max-w-6xl px-6 pt-20 pb-10 md:pt-28">
+      <p class="font-pixel text-[10px] text-rouge-clair">// TABLEAU</p>
+      <h2 class="mt-4 font-pixel text-lg leading-relaxed text-white md:text-2xl">Missions ouvertes</h2>
+      <div class="mt-7 flex flex-wrap gap-2.5">
+        <button type="button" data-filtre="toutes" aria-pressed="true" class="rounded-full bg-rouge px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white">Toutes</button>
+        <button type="button" data-filtre="urgente" aria-pressed="false" class="rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-300 transition hover:border-rouge-clair hover:text-white">Urgentes</button>
+        <button type="button" data-filtre="facile" aria-pressed="false" class="rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-300 transition hover:border-rouge-clair hover:text-white">Faciles</button>
+        <button type="button" data-filtre="brooklyn" aria-pressed="false" class="rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-300 transition hover:border-rouge-clair hover:text-white">Brooklyn</button>
+        <button type="button" data-filtre="queens" aria-pressed="false" class="rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-300 transition hover:border-rouge-clair hover:text-white">Queens</button>
+      </div>
+
+      <div id="grille-missions" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="bg-urgent rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">Urgente</span>
+              <span class="font-pixel text-[10px] text-slate-400">#014</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Braquage à l’épicerie du coin</h3>
+            <p class="text-sm text-slate-400">Brooklyn · à 4 min</p>
+            <p class="text-[15px] leading-normal">Deux suspects en fuite à pied. Il faut les arrêter avant la bouche de métro.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-white/20"></span></div>
+                <span class="text-xs text-slate-400">Moyen</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+120 PTS</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="bg-bleu rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">Ouverte</span>
+              <span class="font-pixel text-[10px] text-slate-400">#015</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Chat coincé en haut d’un arbre</h3>
+            <p class="text-sm text-slate-400">Queens · à 9 min</p>
+            <p class="text-[15px] leading-normal">Il miaule depuis ce matin. Les pompiers sont en retard, comme d’habitude.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-white/20"></span><span class="h-3.5 w-3.5 bg-white/20"></span></div>
+                <span class="text-xs text-slate-400">Facile</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+40 PTS</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="bg-urgent rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">Urgente</span>
+              <span class="font-pixel text-[10px] text-slate-400">#016</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Poursuite sur le pont</h3>
+            <p class="text-sm text-slate-400">Brooklyn Bridge · à 6 min</p>
+            <p class="text-[15px] leading-normal">Une camionnette file vers la sortie. Prévoir de bons réflexes et beaucoup de fil.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-rouge-clair"></span></div>
+                <span class="text-xs text-slate-400">Difficile</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+250 PTS</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full border border-rouge-clair/70 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-rouge-clair">En cours</span>
+              <span class="font-pixel text-[10px] text-slate-400">#017</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Panne de courant au carrefour</h3>
+            <p class="text-sm text-slate-400">Harlem · à 12 min</p>
+            <p class="text-[15px] leading-normal">Les feux sont éteints et la circulation s’emmêle. Un héros est déjà en route.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-white/20"></span></div>
+                <span class="text-xs text-slate-400">Moyen</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+90 PTS</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="bg-bleu rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">Ouverte</span>
+              <span class="font-pixel text-[10px] text-slate-400">#018</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Cerf-volant bloqué sur un pylône</h3>
+            <p class="text-sm text-slate-400">Queens · à 15 min</p>
+            <p class="text-[15px] leading-normal">Un enfant attend en bas, très triste. Mission rapide et très appréciée.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-white/20"></span><span class="h-3.5 w-3.5 bg-white/20"></span></div>
+                <span class="text-xs text-slate-400">Facile</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+30 PTS</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a href="#" class="flex h-full flex-col gap-3.5 rounded-2xl border border-white/10 bg-panneau/85 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rouge-clair hover:shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--color-rouge)_50%,transparent)]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="bg-bleu rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">Ouverte</span>
+              <span class="font-pixel text-[10px] text-slate-400">#019</span>
+            </div>
+            <h3 class="text-[22px] leading-tight font-bold text-white">Livraison de pizzas en retard</h3>
+            <p class="text-sm text-slate-400">Brooklyn · à 3 min</p>
+            <p class="text-[15px] leading-normal">La commande doit arriver chaude, au 9e étage, avant la fin du match.</p>
+            <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex gap-1"><span class="h-3.5 w-3.5 bg-rouge-clair"></span><span class="h-3.5 w-3.5 bg-white/20"></span><span class="h-3.5 w-3.5 bg-white/20"></span></div>
+                <span class="text-xs text-slate-400">Facile</span>
+              </div>
+              <span class="font-pixel text-[10px] text-rouge-clair">+50 PTS</span>
+            </div>
+          </a>
+        </article>
+      </div>
+      <p id="aucune-mission" class="mt-8 hidden rounded-2xl border border-white/10 bg-panneau/85 p-6 text-center text-[15px]">Aucune mission ici pour l'instant. Le quartier est calme… pour le moment.</p>
+    </section>
+
+    <!-- ===================== SIGNALER ===================== -->
+    <section id="signaler" class="mx-auto grid max-w-6xl items-start gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
+      <div>
+        <p class="font-pixel text-[10px] text-rouge-clair">// APPEL</p>
+        <h2 class="mt-4 font-pixel text-lg leading-relaxed text-white md:text-2xl">Un problème dans ton quartier ?</h2>
+        <p class="mt-6 text-[17px] leading-relaxed">Décris ce qui se passe et où. Ta demande arrive sur le tableau, et le premier héros disponible la prend en charge.</p>
+        <!-- Comment ça marche -->
+        <ol class="mt-10 space-y-6">
+          <li class="flex gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rouge font-pixel text-xs text-white">1</span>
+            <div><p class="font-bold text-white">Tu signales</p><p class="mt-1 text-[15px] text-slate-400">Décris le problème et l'endroit, en deux phrases.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rouge font-pixel text-xs text-white">2</span>
+            <div><p class="font-bold text-white">Un héros accepte</p><p class="mt-1 text-[15px] text-slate-400">Ta mission arrive sur le tableau, le premier héros dispo s'en charge.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rouge font-pixel text-xs text-white">3</span>
+            <div><p class="font-bold text-white">Mission accomplie</p><p class="mt-1 text-[15px] text-slate-400">Le héros gagne ses points, et ton quartier retrouve son calme.</p></div>
+          </li>
+        </ol>
+      </div>
+      <form id="form-signaler" action="#" method="post" class="grid gap-5 rounded-2xl border border-white/10 bg-panneau/85 p-7 backdrop-blur-sm md:p-8">
+        <label class="grid gap-2 text-[13px] font-bold uppercase tracking-widest">Titre de la mission
+          <input type="text" name="titre" placeholder="Ex. Chat coincé dans un arbre" required class="w-full rounded-xl border border-white/15 bg-nuit/80 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none">
+        </label>
+        <label class="grid gap-2 text-[13px] font-bold uppercase tracking-widest">Lieu
+          <input type="text" name="lieu" placeholder="Rue ou quartier" required class="w-full rounded-xl border border-white/15 bg-nuit/80 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none">
+        </label>
+        <label class="grid gap-2 text-[13px] font-bold uppercase tracking-widest">Détails
+          <textarea name="details" rows="4" placeholder="Que s'est-il passé ?" required class="w-full rounded-xl border border-white/15 bg-nuit/80 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none"></textarea>
+        </label>
+        <button type="submit" class="inline-flex items-center justify-center rounded-full bg-rouge px-7 py-3.5 text-[13px] font-bold uppercase tracking-widest text-white shadow-[0_0_24px_color-mix(in_srgb,var(--color-rouge)_45%,transparent)] transition hover:scale-105 hover:bg-rouge-clair justify-self-start">Envoyer au tableau</button>
+        <p class="message-envoi hidden font-pixel text-[10px] leading-relaxed text-rouge-clair" role="status" data-texte="// SIGNAL REÇU ! Ta mission est sur le tableau, un héros arrive."></p>
+      </form>
+    </section>
+
+    <!-- ===================== CLASSEMENT ===================== -->
+    <section id="classement" class="relative mx-auto max-w-6xl px-6 py-20 md:py-24">
+      <p class="font-pixel text-[10px] text-rouge-clair">// CLASSEMENT</p>
+      <h2 class="mt-4 mb-7 font-pixel text-lg leading-relaxed text-white md:text-2xl">Les héros de la semaine</h2>
+      <ol class="grid gap-2.5">
+        <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-panneau/85 px-3 py-3 backdrop-blur-sm transition hover:border-rouge-clair/60 sm:gap-5 sm:px-5">
+          <span class="w-7 font-pixel text-sm sm:w-10 text-rouge-clair">01</span>
+          <span class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"><img src="./image/chibi-spiderman.jpg" alt="" class="h-10 w-10 sm:h-14 sm:w-14 object-contain symbiote:hidden"><img src="./image/chibi-spiderman-symbiote.png" alt="" class="hidden h-10 w-10 sm:h-14 sm:w-14 object-contain symbiote:block"><span class="text-base font-bold text-white sm:text-[17px]">Spider-Man</span></span>
+          <span class="hidden text-sm text-slate-400 sm:inline">42 missions</span>
+          <span class="text-right font-pixel text-[11px] whitespace-nowrap text-white sm:w-32">3 480 PTS</span>
+        </li>
+        <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-panneau/85 px-3 py-3 backdrop-blur-sm transition hover:border-rouge-clair/60 sm:gap-5 sm:px-5">
+          <span class="w-7 font-pixel text-sm sm:w-10 text-rouge-clair">02</span>
+          <span class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"><img src="./image/chibi-miles.jpg" alt="" class="h-10 w-10 sm:h-14 sm:w-14 object-contain"><span class="text-base font-bold text-white sm:text-[17px]">Miles Morales</span></span>
+          <span class="hidden text-sm text-slate-400 sm:inline">37 missions</span>
+          <span class="text-right font-pixel text-[11px] whitespace-nowrap text-white sm:w-32">2 910 PTS</span>
+        </li>
+        <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-panneau/85 px-3 py-3 backdrop-blur-sm transition hover:border-rouge-clair/60 sm:gap-5 sm:px-5">
+          <span class="w-7 font-pixel text-sm sm:w-10 text-rouge-clair">03</span>
+          <span class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"><img src="./image/chibi-gwen.jpg" alt="" class="h-10 w-10 sm:h-14 sm:w-14 object-contain"><span class="text-base font-bold text-white sm:text-[17px]">Spider-Gwen</span></span>
+          <span class="hidden text-sm text-slate-400 sm:inline">31 missions</span>
+          <span class="text-right font-pixel text-[11px] whitespace-nowrap text-white sm:w-32">2 540 PTS</span>
+        </li>
+        <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-panneau/85 px-3 py-3 backdrop-blur-sm transition hover:border-rouge-clair/60 sm:gap-5 sm:px-5">
+          <span class="w-7 font-pixel text-sm sm:w-10 text-rouge-clair">04</span>
+          <span class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"><img src="./image/chibi-venom.jpg" alt="" class="h-10 w-10 sm:h-14 sm:w-14 object-contain"><span class="text-base font-bold text-white sm:text-[17px]">Venom</span></span>
+          <span class="hidden text-sm text-slate-400 sm:inline">12 missions</span>
+          <span class="text-right font-pixel text-[11px] whitespace-nowrap text-white sm:w-32"> -1980 PTS</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== AVIS ===================== -->
+    <section id="avis" class="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
+      <p class="text-center font-pixel text-[10px] text-rouge-clair">// TÉMOIGNAGES</p>
+      <h2 class="mt-4 text-center font-pixel text-lg leading-relaxed text-white md:text-2xl">Avis du quartier</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <figure class="rounded-2xl border border-white/10 bg-panneau/85 p-8 backdrop-blur-sm">
+          <div class="flex items-center gap-4">
+            <img src="./image/miles.jpg" alt="Photo de Miles Morales" class="h-16 w-16 shrink-0 rounded-full border border-white/15 object-cover">
+            <div>
+              <figcaption class="font-bold text-white">Miles Morales</figcaption>
+              <p class="text-sm tracking-widest text-rouge-clair" aria-label="5 étoiles sur 5">★★★★★<span class="text-slate-600"></span></p>
+            </div>
+          </div>
+          <blockquote class="mt-5 text-base leading-relaxed text-slate-300"><p>« Le tableau m’a envoyé sur la poursuite du pont. J’ai eu un peu peur, mais Ganke m’a guidé tout du long. »</p></blockquote>
+        </figure>
+        <figure class="rounded-2xl border border-white/10 bg-panneau/85 p-8 backdrop-blur-sm">
+          <div class="flex items-center gap-4">
+            <span class="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-nuit font-pixel text-xs text-rouge-clair">JJ<img src="./image/jj.jpg" alt="Photo de J. Jonah Jameson" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()"></span>
+            <div>
+              <figcaption class="font-bold text-white">J. Jonah Jameson</figcaption>
+              <p class="text-sm tracking-widest text-rouge-clair" aria-label="1 étoiles sur 5">★<span class="text-slate-600">★★★★</span></p>
+            </div>
+          </div>
+          <blockquote class="mt-5 text-base leading-relaxed text-slate-300"><p>« Une honte ! Ce tableau encourage un justicier masqué.»</p></blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== DAILY BUGLE ===================== -->
+    <section id="bugle" class="relative px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl -rotate-1 bg-papier px-6 py-8 text-encre shadow-[12px_12px_0_var(--color-rouge)] md:px-12 md:py-10">
+        <div class="flex flex-wrap justify-between gap-4 border-b border-encre pb-2 text-xs font-bold uppercase tracking-widest">
+          <span>Édition du soir</span><span>New York · 1 dollar</span>
+        </div>
+        <p class="mt-5 text-center font-journal text-5xl font-bold leading-none md:text-7xl">LE DAILY BUGLE</p>
+        <div class="mt-4 border-y-[3px] border-double border-encre py-1.5 text-center text-xs font-bold uppercase tracking-[0.2em]">Le coin de J. Jonah Jameson</div>
+
+        <h2 class="mt-8 font-journal text-3xl font-bold leading-tight md:text-5xl">SPIDER-MAN ENCORE EN RETARD&nbsp;!</h2>
+        <p class="mt-3 font-journal text-xl italic">Le chat de Mme Ruiz a attendu 14 minutes. Quatorze.</p>
+
+        <div class="mt-7 grid items-start gap-8 md:grid-cols-2">
+          <figure>
+            <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border border-encre bg-[#d8ccb0] text-sm text-[#4a4232]">
+              Photo floue de Spider-Man
+              <img src="./image/spidey-flou.jpg" alt="Photo floue de Spider-Man" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+            </div>
+            <figcaption class="mt-2 text-xs italic text-[#4a4232]">« Encore une photo floue. Je paie pour du flou&nbsp;? » J.J.J.</figcaption>
+          </figure>
+          <div class="font-journal text-[17px] leading-relaxed">
+            <p>Ce soi-disant héros préfère se balancer entre les immeubles plutôt que d'arriver à l'heure. Ce journal exige des réponses, des excuses, et surtout des photos nettes.</p>
+            <p class="mt-4">Les habitants, eux, semblent contents. Ce journal ne l'est pas.</p>
+            <div class="mt-6 rotate-[1.5deg] bg-nuit px-5 py-4 font-sans text-white">
+              <p class="font-pixel text-[9px] text-rouge-clair">// RÉPONSE DE GANKE</p>
+              <p class="mt-2.5 text-[15px] leading-normal">Le chat va très bien, merci. Mission n°1 validée, +80 points.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOUS CONTACTER ===================== -->
+    <section id="contact" class="relative mx-auto max-w-4xl px-6 py-20 md:py-24">
+      <div class="mb-8 flex items-end justify-center gap-4">
+        <div class="h-[238px] w-[148px] shrink-0 bg-[url(../image/spidey-attente.png)] symbiote:bg-[url(../image/spidey-attente-symbiote.png)] bg-no-repeat bg-[length:11248px_238px] [image-rendering:pixelated] animate-attente" role="img" aria-label="Spider-Man en pixel art qui attend"></div>
+        <p class="relative mb-36 border-2 border-white bg-nuit px-4 py-3 font-pixel text-[10px] leading-relaxed text-white">J'attends ton<br>message&nbsp;!<span class="absolute -left-[9px] bottom-3 h-4 w-4 rotate-45 border-b-2 border-l-2 border-white bg-nuit"></span></p>
+      </div>
+      <p class="text-center font-pixel text-[10px] text-rouge-clair">// CONTACT</p>
+      <h2 class="mt-4 text-center font-pixel text-lg leading-relaxed text-white md:text-2xl">Nous contacter</h2>
+      <form id="form-contact" action="#" method="post" class="mt-10 grid gap-6 md:grid-cols-2">
+        <div>
+          <label for="nom" class="sr-only">Nom</label>
+          <input type="text" id="nom" name="nom" placeholder="Nom" required class="w-full rounded-xl border border-white/10 bg-panneau/85 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none">
+        </div>
+        <div>
+          <label for="email" class="sr-only">Email</label>
+          <input type="email" id="email" name="email" placeholder="Email" required class="w-full rounded-xl border border-white/10 bg-panneau/85 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none">
+        </div>
+        <div class="md:col-span-2">
+          <label for="message" class="sr-only">Votre message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Votre message" required class="w-full rounded-xl border border-white/10 bg-panneau/85 px-4 py-3.5 text-[15px] font-normal normal-case tracking-normal text-white placeholder:text-slate-500 focus:border-rouge-clair focus:outline-none"></textarea>
+        </div>
+        <div class="text-center md:col-span-2">
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-rouge px-7 py-3.5 text-[13px] font-bold uppercase tracking-widest text-white shadow-[0_0_24px_color-mix(in_srgb,var(--color-rouge)_45%,transparent)] transition hover:scale-105 hover:bg-rouge-clair min-w-[240px]">Envoyer</button>
+          <p class="message-envoi mt-5 hidden font-pixel text-[10px] leading-relaxed text-rouge-clair" role="status" data-texte="// MESSAGE ENVOYÉ ! Ganke te répond très vite."></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="h-1.5 bg-gradient-to-r from-rouge to-bleu"></div>
+    <div class="relative isolate overflow-hidden bg-panneau">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1fr_auto_auto] md:gap-x-20">
+        <a href="#" class="flex items-center gap-4 self-start">
+          <img src="./image/logo.png" alt="" class="logo-site h-24 w-auto">
+          <span class="flex flex-col gap-2.5 pb-1 font-pixel leading-none"><span class="text-[22px] text-white">MISSIONS</span><span class="text-[13px] text-rouge-clair">DU QUARTIER</span></span>
+        </a>
+
+        <div>
+          <h3 class="text-sm font-bold text-white">Mentions légales</h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="#" class="transition hover:text-rouge-clair">CGU</a></li>
+            <li><a href="#" class="transition hover:text-rouge-clair">CGV</a></li>
+            <li><a href="#" class="transition hover:text-rouge-clair">FAQ</a></li>
+            <li><a href="#contact" class="transition hover:text-rouge-clair">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-white">Coordonnées</h3>
+          <address class="mt-4 space-y-2.5 text-sm not-italic">
+            <p class="flex gap-3"><svg width="16" height="16" class="h-4 w-4 shrink-0 mt-0.5 text-rouge-clair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>1 place République,<br>75003 Paris</span></p>
+            <p class="flex gap-3"><svg width="16" height="16" class="h-4 w-4 shrink-0 mt-0.5 text-rouge-clair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:0102030405" class="hover:text-rouge-clair">01.02.03.04.05</a></p>
+            <p class="flex gap-3"><svg width="16" height="16" class="h-4 w-4 shrink-0 mt-0.5 text-rouge-clair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:contact@missions-quartier.fr" class="hover:text-rouge-clair">contact@missions-quartier.fr</a></p>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="flex flex-col items-center justify-between gap-4 border-t border-rouge/50 py-6 text-xs md:flex-row">
+          <p class="text-slate-400">© Missions du quartier - 2026 · Animation symbiote par Spiced_Lentils</p>
+          <div class="flex items-center gap-4">
+            <span class="text-slate-300">Suivez - nous</span>
+            <a href="#" aria-label="Facebook" class="text-white transition hover:text-rouge-clair"><svg width="24" height="24" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path class="fill-panneau" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+            <a href="#" aria-label="X" class="text-white transition hover:text-rouge-clair"><svg width="24" height="24" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+            <a href="#" aria-label="Instagram" class="text-white transition hover:text-rouge-clair"><svg width="24" height="24" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="LinkedIn" class="text-white transition hover:text-rouge-clair"><svg width="24" height="24" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path class="fill-panneau" d="M6.5 10h2.4v7.5H6.5zM7.7 6.3a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM10.6 10h2.3v1c.4-.7 1.3-1.2 2.4-1.2 2.4 0 2.9 1.5 2.9 3.5v4.2h-2.4v-3.7c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9v3.8h-2.4z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================== BONUS ========================== -->
+
+  <!-- Bouton retour en haut -->
+  <a href="#" id="retour-haut" aria-label="Retour en haut de la page" class="pointer-events-none fixed right-4 bottom-0 z-50 flex translate-y-full flex-col items-center opacity-0 transition duration-300 md:right-8">
+    <span class="h-10 w-0.5 bg-white/70"></span>
+    <img src="./image/retour-haut.png" alt="" class="h-[93px] w-[60px] [image-rendering:pixelated] symbiote:hidden">
+    <img src="./image/retour-haut-symbiote.png" alt="" class="hidden h-[93px] w-[60px] [image-rendering:pixelated] symbiote:block">
+  </a>
+
+  <!-- Bulle de l'easter egg -->
+  <div id="bulle-info" role="status" class="pointer-events-none fixed top-32 left-1/2 z-50 -translate-x-1/2 border-2 border-white bg-nuit px-5 py-3 font-pixel text-xs text-white opacity-0 transition duration-300"></div>
+
+  <script>
+    /* Menu téléphone */
+    const boutonMenu = document.getElementById('bouton-menu');
+    const menu = document.getElementById('menu');
+    const iconeMenu = document.getElementById('icone-menu');
+    function ouvrirMenu(ouvert) {
+      menu.classList.toggle('hidden', !ouvert);
+      menu.classList.toggle('flex', ouvert);
+      boutonMenu.setAttribute('aria-expanded', ouvert);
+      boutonMenu.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+      iconeMenu.setAttribute('d', ouvert ? 'M5 5l14 14M19 5L5 19' : 'M3 6h18M3 12h18M3 18h18');
+    }
+    boutonMenu.addEventListener('click', () => ouvrirMenu(menu.classList.contains('hidden')));
+    menu.querySelectorAll('a[href^="#"]').forEach(lien => lien.addEventListener('click', () => ouvrirMenu(false)));
+
+    /* Filtres des missions */
+    const ACTIF = ['bg-rouge', 'text-white'];
+    const INACTIF = ['border', 'border-white/25', 'text-slate-300', 'transition', 'hover:border-rouge-clair', 'hover:text-white'];
+    const boutonsFiltre = document.querySelectorAll('[data-filtre]');
+    const cartes = document.querySelectorAll('#grille-missions > article');
+    const aucune = document.getElementById('aucune-mission');
+    function garder(carte, filtre) {
+      const texte = carte.textContent.toLowerCase();
+      if (filtre === 'toutes') return true;
+      if (filtre === 'urgente') return carte.querySelector('span').textContent.trim().toLowerCase() === 'urgente';
+      if (filtre === 'facile') return /\bfacile\b/.test(texte);
+      return carte.querySelector('p').textContent.toLowerCase().startsWith(filtre);
+    }
+    boutonsFiltre.forEach(bouton => bouton.addEventListener('click', () => {
+      const filtre = bouton.dataset.filtre;
+      boutonsFiltre.forEach(b => {
+        const choisi = b === bouton;
+        b.setAttribute('aria-pressed', choisi);
+        b.classList.remove(...(choisi ? INACTIF : ACTIF));
+        b.classList.add(...(choisi ? ACTIF : INACTIF));
+      });
+      let visibles = 0;
+      cartes.forEach(carte => {
+        const ok = garder(carte, filtre);
+        carte.hidden = !ok;
+        if (ok) visibles++;
+      });
+      aucune.classList.toggle('hidden', visibles > 0);
+    }));
+
+    /* Formulaires (pas de serveur : on affiche juste un message) */
+    document.querySelectorAll('#form-signaler, #form-contact').forEach(form => {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const message = form.querySelector('.message-envoi');
+        message.textContent = message.dataset.texte;
+        message.classList.remove('hidden');
+        form.reset();
+        setTimeout(() => message.classList.add('hidden'), 6000);
+      });
+    });
+
+
+    /* ========================== BONUS ========================== */
+    const racine = document.documentElement;
+    const reduireMouvement = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* Mode symbiote */
+    const boutonSymbiote = document.getElementById('bouton-symbiote');
+    const texteSymbiote = document.getElementById('texte-symbiote');
+    const favicon = document.getElementById('favicon');
+    function afficherMode() {
+      const actif = racine.dataset.mode === 'symbiote';
+      boutonSymbiote.setAttribute('aria-pressed', actif);
+      texteSymbiote.textContent = actif ? 'Mode normal' : 'Mode symbiote';
+      boutonSymbiote.title = actif ? 'Revenir au mode normal' : 'Mode symbiote';
+      favicon.href = actif ? './image/favicon-symbiote.png' : './image/favicon.png';
+    }
+    function appliquerMode(versSymbiote) {
+      if (versSymbiote) racine.dataset.mode = 'symbiote';
+      else delete racine.dataset.mode;
+      try { localStorage.setItem('mode', versSymbiote ? 'symbiote' : 'normal'); } catch (e) {}
+      afficherMode();
+    }
+    /* Animation du changement de mode : 'gif', 'symbiote' ou 'vague' */
+    const ANIMATION = 'gif';
+
+    const PLANCHE = { cols: 10, larg: 960, haut: 541, total: 85, bascule: 55, duree: 40 };
+    const planche = new Image();
+    planche.src = './image/symbiote-anim.webp';
+
+
+    /* Animation de Spiced_Lentils (partie 1 pour activer, partie 2 pour enlever) */
+    function animationGif(changerMode, versSymbiote) {
+      animationEnCours = true;
+      racine.classList.add('en-transition');
+      const toile = document.createElement('canvas');
+      toile.setAttribute('aria-hidden', 'true');
+      toile.style.cssText = 'position:fixed;inset:0;z-index:10000;pointer-events:none';
+      document.body.appendChild(toile);
+      const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      toile.width = W * dpr; toile.height = H * dpr;
+      toile.style.width = W + 'px'; toile.style.height = H + 'px';
+      const g = toile.getContext('2d');
+      g.scale(dpr, dpr);
+      g.imageSmoothingQuality = 'high';
+      const echelle = Math.max(W / PLANCHE.larg, H / PLANCHE.haut);
+      const dw = PLANCHE.larg * echelle, dh = PLANCHE.haut * echelle;
+      const dx = (W - dw) / 2, dy = (H - dh) / 2;
+      const FONDU = 350;
+      const premiere = versSymbiote ? 0 : PLANCHE.bascule;
+      const derniere = versSymbiote ? PLANCHE.bascule : PLANCHE.total - 1;
+      const dureeImages = (derniere - premiere + 1) * PLANCHE.duree;
+      const dessiner = n => {
+        g.clearRect(0, 0, W, H);
+        const sx = (n % PLANCHE.cols) * PLANCHE.larg, sy = Math.floor(n / PLANCHE.cols) * PLANCHE.haut;
+        g.drawImage(planche, sx, sy, PLANCHE.larg, PLANCHE.haut, dx, dy, dw, dh);
+      };
+      const finir = () => { toile.remove(); racine.classList.remove('en-transition'); animationEnCours = false; };
+      let debut = null, change = false;
+
+      function image(now) {
+        if (debut === null) debut = now;
+        const e = now - debut;
+        if (versSymbiote) {
+          if (e < dureeImages) {
+            dessiner(premiere + Math.floor(e / PLANCHE.duree));
+          } else {
+            if (!change) { change = true; changerMode(); dessiner(derniere); }
+            const t = (e - dureeImages) / FONDU;
+            toile.style.opacity = String(Math.max(0, 1 - t));
+            if (t >= 1) return finir();
+          }
+        } else {
+          if (e < FONDU) {
+            if (e === 0 || !toile.dataset.pret) { dessiner(premiere); toile.dataset.pret = '1'; }
+            toile.style.opacity = String(e / FONDU);
+          } else {
+            toile.style.opacity = '1';
+            if (!change) { change = true; changerMode(); }
+            const n = premiere + Math.floor((e - FONDU) / PLANCHE.duree);
+            if (n > derniere) return finir();
+            dessiner(n);
+          }
+        }
+        requestAnimationFrame(image);
+      }
+      toile.style.opacity = versSymbiote ? '1' : '0';
+      requestAnimationFrame(image);
+    }
+    let animationEnCours = false;
+
+
+    /* Ma version dessinée en code */
+    function animationGoo(changerMode) {
+      animationEnCours = true;
+      racine.classList.add('en-transition');   // pas de fondu de couleurs pendant l'animation
+      const toile = document.createElement('canvas');
+      toile.setAttribute('aria-hidden', 'true');
+      toile.style.cssText = 'position:fixed;inset:0;z-index:10000;pointer-events:none';
+      document.body.appendChild(toile);
+      const W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      toile.width = W * dpr; toile.height = H * dpr;
+      toile.style.width = W + 'px'; toile.style.height = H + 'px';
+      const g = toile.getContext('2d');
+      g.scale(dpr, dpr);
+
+      const GOO = '#0e1118', BORD = '#4e5288', REFLET = 'rgba(141, 144, 200, 0.85)', BRILLANT = '#e6e8f2';
+      const hasard = (a, b) => a + Math.random() * (b - a);
+      const borne = x => Math.max(0, Math.min(1, x));
+      const adoucir = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const D = Math.hypot(W, H);
+
+      const angle = hasard(-1.05, -0.8);
+      const dir = [Math.cos(angle), Math.sin(angle)], perp = [-dir[1], dir[0]];
+      const filaments = Array.from({ length: 11 }, (_, i) => ({
+        decal: (i - 5) * hasard(0.07, 0.11) * Math.min(W, H) + hasard(-20, 20),
+        courbe: hasard(-60, 60), apparait: 0.22 + i / 11 * 0.45 + hasard(-0.05, 0.05), epais: hasard(10, 28)
+      }));
+      const brillants = [hasard(2.0, 2.6), hasard(3.6, 4.2), hasard(5.0, 5.6), hasard(0.3, 0.9)];
+
+      const nbMeches = Math.ceil(H / 24);
+      const meches = Array.from({ length: nbMeches }, (_, i) => ({
+        y: (i + Math.random()) * H / nbMeches, avance: hasard(0, 0.4), long: hasard(160, 460),
+        epais: hasard(14, 40), phase: hasard(0, 6.3), courbe: hasard(0.15, 0.5)
+      }));
+      const reflets = Array.from({ length: 20 }, () => ({
+        y: hasard(-100, H), dx: hasard(30, 800), long: hasard(120, 300), epais: hasard(2, 5)
+      }));
+
+      const ENTREE = 900, PAUSE = 40, SORTIE = 650;
+      let debut = null, change = false;
+
+      function filament(x0, y0, cx, cy, x1, y1, epais, fin = 1) {
+        const p = new Path2D(), n = 30;
+        for (let i = 0; i <= n * fin; i++) {
+          const u = i / n, v = 1 - u;
+          const x = v * v * x0 + 2 * v * u * cx + u * u * x1, y = v * v * y0 + 2 * v * u * cy + u * u * y1;
+          i ? p.lineTo(x, y) : p.moveTo(x, y);
+        }
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        g.strokeStyle = BORD; g.lineWidth = epais + 7; g.stroke(p);
+        g.strokeStyle = GOO; g.lineWidth = epais; g.stroke(p);
+      }
+
+      function image(now) {
+        if (debut === null) debut = now;
+        const e = now - debut;
+        g.clearRect(0, 0, W, H);
+
+        if (e < ENTREE) {
+          const t = e / ENTREE;
+          const k = adoucir(borne(t / 0.97));
+          const cx = W * (0.56 - 0.06 * k), cy = H * 0.5;
+          const rx = W * 0.95 * (1 - k), ry = H * 0.98 * (1 - k);
+          const oeil = new Path2D(), pts = [];
+          for (let i = 0; i <= 72; i++) {
+            const a = i / 72 * Math.PI * 2;
+            const m = 1 + 0.07 * Math.sin(3 * a + e * 0.004) + 0.04 * Math.sin(7 * a - e * 0.006);
+            const x = cx + Math.cos(a) * rx * m, y = cy + Math.sin(a) * ry * m;
+            pts.push([x, y]);
+            i ? oeil.lineTo(x, y) : oeil.moveTo(x, y);
+          }
+          oeil.closePath();
+          g.fillStyle = GOO; g.fillRect(0, 0, W, H);
+          if (rx > 2) {
+            g.strokeStyle = BORD; g.lineWidth = 16; g.stroke(oeil);
+            g.globalCompositeOperation = 'destination-out'; g.fill(oeil);
+            g.globalCompositeOperation = 'source-over';
+            g.strokeStyle = BRILLANT; g.lineCap = 'round'; g.lineWidth = 5;
+            for (const b of brillants) {
+              g.beginPath();
+              for (let a = b; a < b + 0.3; a += 0.03) {
+                const x = cx + Math.cos(a) * (rx + 10), y = cy + Math.sin(a) * (ry + 10);
+                a === b ? g.moveTo(x, y) : g.lineTo(x, y);
+              }
+              g.stroke();
+            }
+          }
+          if (rx > 2) {
+            g.save(); g.clip(oeil);
+            filament(-20, H + 30, W * 0.04, H * 0.4, W * 0.3, -40, 26, borne(t / 0.3));
+            filament(W + 20, -30, W * 0.92, H * 0.55, W * 0.7, H + 40, 20, borne((t - 0.12) / 0.3));
+            for (const f of filaments) {
+              const p = borne((t - f.apparait) / 0.18);
+              if (p <= 0) continue;
+              const mx = cx + perp[0] * f.decal, my = cy + perp[1] * f.decal;
+              filament(mx - dir[0] * D, my - dir[1] * D, mx + perp[0] * f.courbe, my + perp[1] * f.courbe,
+                       mx + dir[0] * D, my + dir[1] * D, 3 + f.epais * p * (1 + 2.5 * k));
+            }
+            g.restore();
+          }
+          toile.style.opacity = String(borne(t / 0.08));
+        } else if (e < ENTREE + PAUSE) {
+          g.fillStyle = GOO; g.fillRect(0, 0, W, H);
+          toile.style.opacity = '1';
+          if (!change) { change = true; changerMode(); }
+        } else {
+          if (!change) { change = true; changerMode(); }
+          const t = borne((e - ENTREE - PAUSE) / SORTIE);
+          const front = -80 + (1 - (1 - t) * (1 - t)) * (W + 600);
+          const bord = y => front + Math.sin(y * 0.018 + e * 0.008) * 30 + Math.sin(y * 0.05 + e * 0.013) * 16;
+          const forme = decalage => {
+            const p = new Path2D();
+            p.moveTo(W + 20, -20);
+            for (let y = -20; y <= H + 20; y += 12) p.lineTo(bord(y) + decalage, y);
+            p.lineTo(W + 20, H + 20); p.closePath();
+            for (const m of meches) {
+              const base = bord(m.y) + 40 + decalage;
+              const pointe = base - m.long * (0.75 + 0.25 * Math.sin(e * 0.007 + m.phase)) - m.avance * 300;
+              const yp = m.y + m.courbe * m.long + Math.sin(e * 0.009 + m.phase) * 14;
+              const mx = (base + pointe) / 2, my = m.y + (yp - m.y) * 0.35;
+              p.moveTo(base, m.y - m.epais);
+              p.quadraticCurveTo(mx, my - m.epais * 0.45, pointe, yp);
+              p.quadraticCurveTo(mx + 25, my + m.epais * 0.55, base, m.y + m.epais);
+              p.closePath();
+            }
+            return p;
+          };
+          g.fillStyle = '#1d2033'; g.fill(forme(60));
+          const devant = forme(0);
+          g.fillStyle = GOO; g.fill(devant);
+          g.save(); g.clip(devant);
+          g.strokeStyle = REFLET; g.lineCap = 'round';
+          for (const r of reflets) {
+            const x = front + r.dx;
+            g.lineWidth = r.epais;
+            g.beginPath(); g.moveTo(x, r.y);
+            g.quadraticCurveTo(x - r.long * 0.45, r.y + r.long * 0.25, x - r.long * 0.8, r.y + r.long * 0.6);
+            g.stroke();
+          }
+          g.restore();
+          if (t >= 1) { toile.remove(); racine.classList.remove('en-transition'); animationEnCours = false; return; }
+        }
+        requestAnimationFrame(image);
+      }
+      requestAnimationFrame(image);
+    }
+
+
+    /* Change de mode avec l'animation choisie */
+    function basculerSymbiote(x, y) {
+      const versSymbiote = racine.dataset.mode !== 'symbiote';
+      boutonSymbiote.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-8deg)' }, { transform: 'scale(0.9) rotate(4deg)' }, { transform: 'scale(1)' }],
+        { duration: 500, easing: 'ease-out' }
+      );
+      if (animationEnCours) return racine.dataset.mode === 'symbiote';
+      if (reduireMouvement.matches) {
+        appliquerMode(versSymbiote);
+        return versSymbiote;
+      }
+      if (ANIMATION === 'gif' && planche.complete && planche.naturalWidth) {
+        animationGif(() => appliquerMode(versSymbiote), versSymbiote);
+        return versSymbiote;
+      }
+      if (ANIMATION === 'symbiote' || ANIMATION === 'gif') {
+        animationGoo(() => appliquerMode(versSymbiote));
+        return versSymbiote;
+      }
+      if (!document.startViewTransition) {
+        appliquerMode(versSymbiote);
+        return versSymbiote;
+      }
+      if (x === undefined) {
+        const r = boutonSymbiote.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
+      }
+      const rayon = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      racine.classList.add('en-transition');
+      const transition = document.startViewTransition(() => appliquerMode(versSymbiote));
+      transition.ready.then(() => {
+        racine.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rayon}px at ${x}px ${y}px)`] },
+          { duration: 900, easing: 'cubic-bezier(.7, 0, .25, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+      transition.finished.finally(() => racine.classList.remove('en-transition'));
+      return versSymbiote;
+    }
+    boutonSymbiote.addEventListener('click', () => basculerSymbiote());
+    afficherMode();
+
+    /* Retour en haut */
+    const retour = document.getElementById('retour-haut');
+    function majRetour() {
+      const montrer = window.scrollY > 600;
+      retour.classList.toggle('opacity-0', !montrer);
+      retour.classList.toggle('translate-y-full', !montrer);
+      retour.classList.toggle('pointer-events-none', !montrer);
+    }
+    window.addEventListener('scroll', majRetour, { passive: true });
+    majRetour();
+    retour.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduireMouvement.matches ? 'auto' : 'smooth' });
+    });
+
+    /* Easter egg : taper « venom » au clavier */
+    const bulle = document.getElementById('bulle-info');
+    let tape = '';
+    let minuteur;
+    document.addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea') || e.key.length !== 1) return;
+      tape = (tape + e.key.toLowerCase()).slice(-5);
+      if (tape !== 'venom') return;
+      tape = '';
+      const actif = basculerSymbiote(innerWidth / 2, innerHeight / 2);
+      bulle.textContent = actif ? 'WE ARE VENOM.' : 'Le symbiote est parti…';
+      bulle.classList.remove('opacity-0');
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => bulle.classList.add('opacity-0'), 2500);
+    });
+  </script>
+</body>
+</html>
